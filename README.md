@@ -1,19 +1,21 @@
 # Website da LAIA — Associação de Defesa da Ilha da Armona
 
+Site oficial: https://laiaarmona.github.io
+
 Site simples, numa só página: `index.html`, `style.css` e a pasta `images/`.
-Não precisa de instalação nem de servidor. Para o ver, basta abrir o `index.html` no browser.
 
-## Antes de publicar
-- [ ] Instagram: em `index.html`, procurar "INSTAGRAM" (2 sítios), pôr o link certo e apagar `hidden`.
-- [ ] Confirmar o ano dos eventos passados e a morada (Apartado 505, 8700-999 Olhão).
-- [ ] A direção da LAIA aprova os textos.
+## Como alterar o site
+1. Abrir o ficheiro aqui no GitHub e carregar no lápis (✏️) para o editar.
+2. Fazer a alteração e carregar em **Commit changes**.
+3. O site atualiza-se sozinho em 1 a 2 minutos.
 
-## Publicar no GitHub Pages (grátis)
-1. Criar uma conta em github.com, de preferência da associação.
-2. Criar um repositório **público** chamado `laia` (botão «New»).
-3. Em «uploading an existing file», arrastar `index.html`, `style.css`, `README.md` e a pasta `images`. Depois clicar em «Commit changes».
-4. Ir a Settings → Pages → Source: «Deploy from a branch» → Branch `main` / `(root)` → Save.
-5. Ao fim de 1 a 2 minutos, o site fica em `https://NOME-DA-CONTA.github.io/laia/`.
+## Adicionar um próximo evento
+No fim do `index.html` há um modelo («MODELO DE CARTÃO»), já com o botão «Quero participar».
+Para a foto do evento, carregar a imagem para a pasta `images` (Add file → Upload files).
 
-## Adicionar um evento
-No fim do `index.html` há um modelo de cartão («MODELO DE CARTÃO»), já com o botão «Quero participar».
+## Links usados no site
+- Formulário: https://docs.google.com/forms/d/e/1FAIpQLSf0cwQIw0cwAFBmv-5gTZTkVQP2JediMOESL9qek5TVEqY8LQ/viewform
+- Instagram: https://www.instagram.com/laiarmona/
+- Facebook: https://www.facebook.com/890483421040748
+- Email: associacao.iarmona@gmail.com
+- Site antigo: https://associacaoiarmona.wixsite.com/laia
