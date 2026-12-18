@@ -1,0 +1,192 @@
+/* LAIA — Associação de Defesa da Ilha da Armona
+   Regras: uma só letra (Manrope), uma escala de tamanhos, uma grelha de
+   espaçamentos (múltiplos de 8px), cores lisas, uma só curva de animação. */
+
+:root {
+  /* Cores — azul e verde do logótipo */
+  --azul: #123f5a;          /* títulos, rodapé */
+  --azul-texto: #1d4e6b;    /* links */
+  --verde: #1d7448;         /* botões */
+  --verde-escuro: #155a37;  /* botões ao passar o rato */
+  --verde-claro: #e8f1ec;   /* fundos suaves */
+  --fundo-alt: #f3f6f5;
+  --linha: #d7e1dd;
+  --texto: #1b2a30;
+  --texto-suave: #4d5f66;
+  --branco: #ffffff;
+
+  /* Escala de tamanhos (×1,333) */
+  --t-xs: 0.875rem;   /* 14 */
+  --t-s: 1rem;        /* 16 */
+  --t-m: 1.125rem;    /* 18 */
+  --t-l: 1.5rem;      /* 24 */
+  --t-xl: 2rem;       /* 32 */
+  --t-2xl: 2.75rem;   /* 44 */
+
+  /* Espaçamentos (grelha de 8px) */
+  --e-1: 8px;
+  --e-2: 16px;
+  --e-3: 24px;
+  --e-4: 32px;
+  --e-6: 48px;
+  --e-8: 64px;
+  --e-12: 96px;
+
+  --raio: 8px;
+  --curva: 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--e-8); }
+body {
+  margin: 0;
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--t-m);
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--branco);
+}
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+a { color: var(--azul-texto); }
+:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; }
+
+h1, h2, h3 { color: var(--azul); line-height: 1.2; margin: 0; font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: var(--t-xl); margin-bottom: var(--e-2); }
+h3 { font-size: var(--t-m); margin-bottom: var(--e-1); }
+p { margin: 0; }
+
+.contentor { width: min(1080px, 100% - 2 * var(--e-3)); margin: 0 auto; }
+section { padding: var(--e-12) 0; }
+.fundo-alt { background: var(--fundo-alt); }
+.intro { color: var(--texto-suave); max-width: 60ch; margin-bottom: var(--e-6); }
+
+/* ---------- Cabeçalho ---------- */
+.cabecalho {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--branco);
+  border-bottom: 1px solid var(--linha);
+}
+.cabecalho .contentor {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--e-2); min-height: var(--e-8);
+}
+.marca { display: flex; align-items: center; gap: var(--e-1); text-decoration: none; color: var(--azul); font-weight: 800; font-size: var(--t-m); }
+.marca img { width: 40px; height: 40px; }
+.nav { display: flex; gap: var(--e-3); }
+.nav a { text-decoration: none; color: var(--texto); font-weight: 600; font-size: var(--t-s); transition: color var(--curva); }
+.nav a:hover { color: var(--verde); }
+
+.redes { display: flex; gap: var(--e-1); }
+.redes a {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  color: var(--azul); border: 1px solid var(--linha);
+  transition: background var(--curva), color var(--curva), border-color var(--curva);
+}
+.redes a:hover { background: var(--azul); border-color: var(--azul); color: var(--branco); }
+.redes svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* ---------- Botões ---------- */
+.botao {
+  display: inline-block; text-decoration: none; text-align: center;
+  background: var(--verde); color: var(--branco);
+  font-weight: 700; font-size: var(--t-s);
+  padding: var(--e-2) var(--e-4); border-radius: var(--raio);
+  transition: background var(--curva);
+}
+.botao:hover { background: var(--verde-escuro); }
+.botao-contorno { background: transparent; color: var(--verde); border: 2px solid var(--verde); padding: 14px 30px; }
+.botao-contorno:hover { background: var(--verde); color: var(--branco); }
+
+/* ---------- Início ---------- */
+.inicio {
+  position: relative; color: var(--branco);
+  min-height: min(80vh, 620px);
+  display: flex; align-items: flex-end;
+  background: var(--azul) url("images/armona-por-do-sol.jpg") center 40% / cover no-repeat;
+  padding: 0;
+}
+.inicio::before { content: ""; position: absolute; inset: 0; background: rgba(12, 42, 60, 0.5); }
+.inicio .contentor { position: relative; padding: var(--e-12) 0 var(--e-8); }
+.inicio .logo-grande { width: 88px; height: 88px; border-radius: var(--raio); margin-bottom: var(--e-3); }
+.inicio h1 { color: var(--branco); font-size: var(--t-2xl); max-width: 15ch; margin-bottom: var(--e-2); }
+.inicio p { font-size: var(--t-m); max-width: 44ch; margin-bottom: var(--e-4); }
+
+/* ---------- Sobre ---------- */
+.objetivos { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--e-4) var(--e-6); }
+.objetivo { border-top: 3px solid var(--verde); padding-top: var(--e-2); }
+.objetivo p { color: var(--texto-suave); font-size: var(--t-s); }
+
+/* ---------- Próximos eventos ---------- */
+.aviso {
+  border: 1px solid var(--linha); border-left: 4px solid var(--verde);
+  border-radius: var(--raio); padding: var(--e-4);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3);
+}
+.aviso p { max-width: 58ch; }
+.aviso .acoes { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+
+/* ---------- Cartões de eventos ---------- */
+.grelha-eventos { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--e-3); }
+.evento {
+  background: var(--branco); border: 1px solid var(--linha); border-radius: var(--raio);
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.evento img { width: 100%; height: auto; aspect-ratio: 488 / 690; object-fit: cover; background: var(--verde-claro); }
+.evento .corpo { padding: var(--e-3); display: flex; flex-direction: column; gap: var(--e-1); flex: 1; }
+.evento dl { margin: 0; font-size: var(--t-xs); color: var(--texto-suave); display: grid; grid-template-columns: auto 1fr; gap: 0 var(--e-1); }
+.evento dt { font-weight: 700; color: var(--texto); }
+.evento dd { margin: 0; }
+.evento p { font-size: var(--t-s); }
+.evento .botao { margin-top: auto; }
+
+/* ---------- Participação ---------- */
+.participar { background: var(--azul); color: var(--branco); }
+.participar h2 { color: var(--branco); }
+.participar .intro { color: #cfdde4; }
+.participar .colunas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-6); align-items: start; }
+.opcoes { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-2) var(--e-3); }
+.opcoes li { border-top: 1px solid rgba(255, 255, 255, 0.25); padding-top: var(--e-1); font-weight: 600; font-size: var(--t-s); }
+.nota { font-size: var(--t-xs); color: #b9cdd6; margin-top: var(--e-2); }
+
+/* ---------- Contactos ---------- */
+.contactos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--e-2); }
+.contacto {
+  display: flex; align-items: center; gap: var(--e-2); height: 100%;
+  text-decoration: none; color: var(--texto);
+  border: 1px solid var(--linha); border-radius: var(--raio); padding: var(--e-3);
+  transition: border-color var(--curva), background var(--curva);
+}
+a.contacto:hover { border-color: var(--verde); background: var(--verde-claro); }
+.contacto svg { width: 24px; height: 24px; fill: var(--verde); flex-shrink: 0; }
+.contacto small { display: block; font-size: var(--t-xs); color: var(--texto-suave); }
+.contacto strong { font-size: var(--t-s); overflow-wrap: anywhere; }
+
+/* ---------- Rodapé ---------- */
+.rodape { background: #0c2a3c; color: #b9cdd6; padding: var(--e-4) 0; font-size: var(--t-xs); }
+.rodape .contentor { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-4); justify-content: space-between; }
+.rodape a { color: var(--branco); }
+
+/* ---------- Tablet e telemóvel ---------- */
+@media (max-width: 860px) {
+  .nav { display: none; }
+  .participar .colunas { grid-template-columns: 1fr; gap: var(--e-4); }
+}
+@media (max-width: 600px) {
+  :root { --t-xl: 1.75rem; --t-2xl: 2rem; }
+  body { font-size: var(--t-s); }
+  section { padding: var(--e-8) 0; }
+  .inicio .contentor { padding: var(--e-8) 0 var(--e-6); }
+  .inicio .logo-grande { width: 72px; height: 72px; }
+  .objetivos { grid-template-columns: 1fr; gap: var(--e-3); }
+  .opcoes { grid-template-columns: 1fr; }
+  .botao { display: block; width: 100%; }
+  .aviso { padding: var(--e-3); }
+  .aviso .acoes { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
