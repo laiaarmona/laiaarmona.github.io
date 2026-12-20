@@ -104,10 +104,10 @@ section { padding: var(--e-12) 0; }
   position: relative; color: var(--branco);
   min-height: min(80vh, 620px);
   display: flex; align-items: flex-end;
-  background: var(--azul) url("images/armona-por-do-sol.jpg") center 40% / cover no-repeat;
+  background: var(--azul) url("images/armona-praia.jpg") center 60% / cover no-repeat;
   padding: 0;
 }
-.inicio::before { content: ""; position: absolute; inset: 0; background: rgba(12, 42, 60, 0.5); }
+.inicio::before { content: ""; position: absolute; inset: 0; background: rgba(12, 42, 60, 0.32); }
 .inicio .contentor { position: relative; padding: var(--e-12) 0 var(--e-8); }
 .inicio .logo-grande { width: 88px; height: 88px; border-radius: var(--raio); margin-bottom: var(--e-3); }
 .inicio h1 { color: var(--branco); font-size: var(--t-2xl); max-width: 15ch; margin-bottom: var(--e-2); }
@@ -178,6 +178,8 @@ a.contacto:hover { border-color: var(--verde); background: var(--verde-claro); }
   body { font-size: var(--t-s); }
   section { padding: var(--e-8) 0; }
   .inicio .contentor { padding: var(--e-8) 0 var(--e-6); }
+  .inicio { background-position: 62% center; }
+  .inicio::before { background: rgba(12, 42, 60, 0.45); }
   .inicio .logo-grande { width: 72px; height: 72px; }
   .objetivos { grid-template-columns: 1fr; gap: var(--e-3); }
   .opcoes { grid-template-columns: 1fr; }
